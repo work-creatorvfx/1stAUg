@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 244 114 182;
+    --color-secondary: 251 207 232;
+    --color-accent: 249 168 212;
+    --color-bg: 255 247 251;
+    --color-text: 61 49 74;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #FFF7FB;
+    color: #3D314A;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: var(--font-poppins), sans-serif;
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgba(251, 207, 232, 0.4) 0%,
+      rgba(255, 247, 251, 1) 70%
+    );
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-dancing-script), cursive;
+  }
+}
+
+@layer utilities {
+  /* Premium Glassmorphism Utility */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 32px 0 rgba(244, 114, 182, 0.12);
+  }
+
+  .glass-panel {
+    background: rgba(255, 257, 253, 0.5);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(251, 207, 232, 0.5);
+  }
+
+  /* Romantic Soft Gradient Utilities */
+  .gradient-text-romantic {
+    background: linear-gradient(135deg, #F472B6 0%, #E879F9 50%, #F9A8D4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-bg-romantic {
+    background: linear-gradient(135deg, #F472B6 0%, #FBCFE8 100%);
+  }
+
+  .gradient-glow {
+    background: radial-gradient(
+      circle,
+      rgba(249, 168, 212, 0.3) 0%,
+      rgba(255, 247, 251, 0) 70%
+    );
+  }
+
+  /* Soft Ambient Blur Orbs */
+  .romantic-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    opacity: 0.6;
+  }
+}
+
+/* Custom Scrollbar for smooth elegant feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF7FB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FBCFE8;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F472B6;
+}
+
+/* ─── Global Music Player ─────────────────────────────────────────────────── */
+
+/**
+ * Apple-style glassmorphism button shell.
+ * Kept in a plain CSS class (not @layer utilities) so it works alongside
+ * Tailwind's dynamic classes on the same element.
+ */
+.music-player-glass {
+  background: rgba(255, 247, 251, 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 4px 24px rgba(244, 114, 182, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* ─── Equalizer Bars ──────────────────────────────────────────────────────── */
+
+.music-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 18px;
+}
+
+.music-eq__bar {
+  display: block;
+  width: 3px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: music-eq-bounce 0.9s ease-in-out infinite alternate;
+  transform-origin: bottom;
+}
+
+.music-eq__bar--1 { animation-delay: 0s;    height: 10px; }
+.music-eq__bar--2 { animation-delay: 0.15s; height: 18px; }
+.music-eq__bar--3 { animation-delay: 0.3s;  height: 14px; }
+.music-eq__bar--4 { animation-delay: 0.45s; height: 8px;  }
+
+@keyframes music-eq-bounce {
+  0%   { transform: scaleY(0.3); opacity: 0.7; }
+  100% { transform: scaleY(1);   opacity: 1;   }
+}
+
+/* Respect prefers-reduced-motion — freeze bars instead of bouncing */
+@media (prefers-reduced-motion: reduce) {
+  .music-eq__bar {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}
